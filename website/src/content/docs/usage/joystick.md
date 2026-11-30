@@ -1,8 +1,7 @@
 ---
-sidebar_position: 3
+title: Joystick
+description: Steer the fake location in real time with a floating overlay.
 ---
-
-# Joystick
 
 The joystick lets you steer the fake location in real time while a target app is in the foreground.
 

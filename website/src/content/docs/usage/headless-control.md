@@ -1,8 +1,7 @@
 ---
-sidebar_position: 5
+title: Headless Control
+description: Control XposedFakeLocation via broadcast intents from adb shell or another app.
 ---
-
-# Headless Control
 
 XposedFakeLocation can expose a `BroadcastReceiver` that lets any app — or `adb shell` — control spoofing without opening the UI.
 
@@ -12,7 +11,7 @@ The receiver is **off by default**. To turn it on:
 
 > **Settings → External Control → "Allow external broadcast control"**
 
-:::warning Security note
+:::caution[Security note]
 When enabled, **any app on the device** can send these broadcasts regardless of signing key or permissions. A malicious app could silently toggle spoofing or move the fake location. Keep this off unless you need it.
 :::
 

@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: Routes
+description: Play back a path at configurable speed — straight lines or along real roads.
 ---
-
-# Routes
 
 Play back a path at a configurable speed — straight lines or along real roads.
 

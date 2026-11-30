@@ -1,8 +1,7 @@
 ---
-sidebar_position: 4
+title: Wi-Fi Identity
+description: Override the Wi-Fi network information reported to target apps.
 ---
-
-# Wi-Fi Identity
 
 Override the Wi-Fi network information reported to target apps: SSID, BSSID, and signal strength (RSSI).
 

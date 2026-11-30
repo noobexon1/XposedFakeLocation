@@ -1,8 +1,7 @@
 ---
-sidebar_position: 6
+title: FAQ
+description: Frequently asked questions about XposedFakeLocation.
 ---
-
-# FAQ
 
 ## General
 
@@ -60,4 +59,4 @@ The road path for that segment failed to load from the routing server. Tap it to
 
 ### Can I start and stop spoofing from a script or another app?
 
-Yes — enable **Settings → External Control → Allow external broadcast control** and use the broadcast intent API. See the [Headless Control](usage/headless-control) guide.
+Yes — enable **Settings → External Control → Allow external broadcast control** and use the broadcast intent API. See the [Headless Control](/usage/headless-control/) guide.

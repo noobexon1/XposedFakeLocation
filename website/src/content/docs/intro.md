@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: Introduction
+description: What XposedFakeLocation is, how it differs from mock location, and what it can do.
 ---
-
-# Introduction
 
 **XposedFakeLocation** is an Android app and Xposed module that spoofs your device's GPS for the apps you choose — without using the "mock location" toggle in developer options.
 
@@ -19,7 +18,7 @@ Standard mock location sets a flag (`Location.isFromMockProvider()`) that apps c
 | Root | Magisk, KernelSU, or APatch |
 | Xposed manager | LSPosed with libxposed API (Xposed API 101+) |
 
-:::caution LSPosed version
+:::caution[LSPosed version]
 This module uses the **modern libxposed API (Xposed API 101+)**. Older LSPosed builds, EdXposed, and legacy Xposed are not supported. Download the latest LSPosed from the official Telegram channel: **[t.me/LSPosed](https://t.me/LSPosed)**.
 :::
 
@@ -34,4 +33,4 @@ This module uses the **modern libxposed API (Xposed API 101+)**. Older LSPosed b
 - **Headless mode** — control via broadcast intents from another app or `adb shell`
 - **Offline maps** — download map tiles for use without a connection
 
-Ready to get started? Head to [Installation](installation).
+Ready to get started? Head to [Installation](/installation).

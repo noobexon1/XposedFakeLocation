@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: Basic Spoofing
+description: Per-app vs system-level spoofing modes and location settings.
 ---
-
-# Basic Spoofing
 
 ## Per-app vs system-level
 

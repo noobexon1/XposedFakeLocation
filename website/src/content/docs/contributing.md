@@ -1,8 +1,7 @@
 ---
-sidebar_position: 7
+title: Contributing
+description: How to contribute to XposedFakeLocation.
 ---
-
-# Contributing
 
 Thanks for your interest in contributing to XposedFakeLocation!
 

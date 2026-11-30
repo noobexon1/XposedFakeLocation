@@ -1,8 +1,7 @@
 ---
-sidebar_position: 3
+title: Your First Spoof
+description: A five-minute walkthrough from install to a spoofed location in a target app.
 ---
-
-# Your First Spoof
 
 A five-minute walkthrough from install to a spoofed location in a target app.
 
@@ -14,7 +13,7 @@ Launch the app. You'll see a map with your real location centred.
 
 Tap the **Target Apps** item in the navigation menu. Tap **+** and select the app you want to spoof (e.g. Google Maps, Snapchat).
 
-:::tip First-time force-stop
+:::tip[First-time force-stop]
 The first time you add an app, tap the **relaunch button** next to it (requires root) to force-stop and reopen it. This is only needed once — after that, every change applies to the running app immediately.
 :::
 
@@ -35,6 +34,6 @@ Tap **Stop** (■) in XposedFakeLocation. The target app reverts to real GPS imm
 ---
 
 Next steps:
-- [Basic Spoofing settings](usage/basic-spoofing) — accuracy, altitude, noise
-- [Routes](usage/routes) — walk or drive along a custom path
-- [Joystick](usage/joystick) — steer live while another app is open
+- [Basic Spoofing settings](/usage/basic-spoofing/) — accuracy, altitude, noise
+- [Routes](/usage/routes/) — walk or drive along a custom path
+- [Joystick](/usage/joystick/) — steer live while another app is open

@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: Installation
+description: How to install XposedFakeLocation and enable it in LSPosed.
 ---
-
-# Installation
 
 ## 1. Install the APK
 
@@ -14,7 +13,7 @@ Download `XposedFakeLocation.apk` from the [latest release](https://github.com/n
 2. Find **XposedFakeLocation** in the module list and toggle it **on**.
 3. **Reboot** your device once.
 
-:::info Scope is managed automatically
+:::note[Scope is managed automatically]
 You do not need to touch the module scope in LSPosed. XposedFakeLocation manages its own scope based on the apps you select inside the app. Do not add or remove apps from the LSPosed scope manually.
 :::
 
