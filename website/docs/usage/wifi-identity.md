@@ -9,7 +9,7 @@ Override the Wi-Fi network information reported to target apps: SSID, BSSID, and
 ## Enabling Wi-Fi identity hooks
 
 1. Open **Settings → Wi-Fi Identity**.
-2. Enable **"Override Wi-Fi identity"**.
+2. Enable **"Enable Wi-Fi identity hooks"**.
 3. Set the SSID, BSSID, and RSSI you want to report.
 
 Changes apply immediately — no reboot needed.
@@ -23,7 +23,7 @@ Changes apply immediately — no reboot needed.
 | `NetworkInfo` / connectivity APIs | ❌ Not covered |
 | IP address | ❌ Not covered |
 
-Wi-Fi identity hooks run inside `system_server`. They are active regardless of whether system-level hooks are enabled, as long as the module is scoped to `system`.
+Wi-Fi identity hooks apply only to the apps in **Target Apps** and only while location spoofing is active.
 
 ## BSSID format
 

@@ -50,7 +50,7 @@ Yes — enabling or disabling them requires a reboot to take effect.
 
 ### Can I use the joystick and a route at the same time?
 
-No. Starting one stops the other.
+No. They are mutually exclusive — if one is active, the other cannot be started until the first is stopped.
 
 ### My route segment shows a red ⚠ badge.
 

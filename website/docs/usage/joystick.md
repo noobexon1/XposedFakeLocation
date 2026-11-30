@@ -30,5 +30,5 @@ Configure speed presets in **Settings → Joystick**:
 Tap the speed label on the joystick overlay to cycle through presets.
 
 :::note
-The joystick and route playback cannot run at the same time. Starting one stops the other.
+The joystick and route playback are mutually exclusive. If one is active, the other cannot be started until the first is stopped.
 :::
