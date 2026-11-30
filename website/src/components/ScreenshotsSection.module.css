@@ -1,0 +1,48 @@
+.screenshots {
+  padding: 4rem 0;
+  background: var(--ifm-color-emphasis-100);
+}
+
+[data-theme='dark'] .screenshots {
+  background: var(--ifm-background-surface-color);
+}
+
+.heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.item {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  margin: 0;
+  text-align: center;
+}
+
+.img {
+  width: 260px;
+  border-radius: 16px;
+  border: 1px solid var(--ifm-toc-border-color);
+  display: block;
+  /* Show a placeholder background while images are missing */
+  min-height: 460px;
+  background: var(--ifm-color-emphasis-200);
+  object-fit: cover;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
