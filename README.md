@@ -7,6 +7,7 @@
 [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/Xposed-Modules-Repo/com.noobexon.xposedfakelocation/total?style=for-the-badge&logo=rolldown&label=downloads%20(LSPosed)&logoColor=pink&color=pink)](https://github.com/Xposed-Modules-Repo/com.noobexon.xposedfakelocation/releases)
 [![GitHub Repo stars](https://img.shields.io/github/stars/noobexon1/XposedFakeLocation?style=for-the-badge&logo=apachespark&color=yellow)](https://github.com/noobexon1/XposedFakeLocation/stargazers)
 ![Platform](https://img.shields.io/badge/platform-Android-green.svg?style=for-the-badge&logo=android)
+[![Website](https://img.shields.io/badge/website-xposedfakelocation.app-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://xposedfakelocation.app)
 
 **XposedFakeLocation** is an Android app and Xposed module that spoofs your location for the apps you choose — and, optionally, at the system level — without using "mock location" from the developer options. Pick a spot on the map, walk around with a joystick, or play back a route along real roads.
 
