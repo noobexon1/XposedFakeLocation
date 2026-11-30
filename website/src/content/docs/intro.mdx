@@ -1,0 +1,50 @@
+---
+title: Introduction
+description: What XposedFakeLocation is, how it differs from mock location, and what it can do.
+---
+
+**XposedFakeLocation** is an Android app and Xposed module that spoofs your device's GPS for the apps you choose — without using the "mock location" toggle in developer options.
+
+## How it differs from mock location
+
+Standard mock location sets a flag (`Location.isFromMockProvider()`) that apps can detect and block. XposedFakeLocation intercepts the Android location framework before that flag is set, so the spoofed coordinates are indistinguishable from real GPS to any app.
+
+## Compatibility
+
+| Component | Requirement |
+|---|---|
+| Android | 10 (API 29) or newer |
+| CPU | 64-bit or 32-bit ARM |
+| Root | Magisk, KernelSU, or APatch |
+| Xposed manager | LSPosed with libxposed API (Xposed API 101+) |
+
+:::caution[LSPosed version]
+This module uses the **modern libxposed API (Xposed API 101+)**. Older LSPosed builds, EdXposed, and legacy Xposed are not supported. Download the latest LSPosed from the official Telegram channel: **[t.me/LSPosed](https://t.me/LSPosed)**.
+:::
+
+## Key features
+
+import { CardGrid, Card } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Per-app spoofing" icon="puzzle">
+    Choose exactly which apps receive the fake location. Everything else gets real GPS.
+  </Card>
+  <Card title="System-level hooks" icon="setting">
+    Optional hooks into `system_server` and the telephony stack for apps that bypass the standard location API.
+  </Card>
+  <Card title="Routes" icon="rocket">
+    Play back a path along real roads at configurable speed with pause, loop, and reverse controls.
+  </Card>
+  <Card title="Live joystick" icon="random">
+    Steer the fake location in real time with a floating overlay while your target app is in the foreground.
+  </Card>
+  <Card title="Wi-Fi identity" icon="bars">
+    Spoof SSID, BSSID, and RSSI alongside GPS so apps that cross-check network identity stay fooled.
+  </Card>
+  <Card title="Headless control" icon="laptop">
+    Drive spoofing from `adb shell` or another app via broadcast intents — no UI needed.
+  </Card>
+</CardGrid>
+
+Ready to get started? Head to [Installation](/installation).
