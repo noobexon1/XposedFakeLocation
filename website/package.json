@@ -32,7 +32,7 @@
     "webpack": "5.97.1"
   },
   "engines": {
-    "node": ">=18.0"
+    "node": ">=20.0"
   },
   "browserslist": {
     "production": [">0.5%", "not dead", "not op_mini all"],
