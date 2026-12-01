@@ -17,6 +17,7 @@ export default defineConfig({
           label: 'Getting Started',
           items: [
             { label: 'Introduction', slug: 'intro' },
+            { label: 'Prerequisites', slug: 'prerequisites' },
             { label: 'Installation', slug: 'installation' },
             { label: 'Your First Spoof', slug: 'first-spoof' },
           ],
