@@ -1,0 +1,6 @@
+---
+import type { Props } from '@astrojs/starlight/props';
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+---
+
+{Astro.props.entry.data.template !== 'splash' && <DefaultSearch {...Astro.props} />}
