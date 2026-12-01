@@ -30,12 +30,20 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
 ## Compatibility
 
-| Component | Requirement |
-|---|---|
-| Android | 10 (API 29) or newer |
-| CPU | 64-bit or 32-bit ARM |
-| Root solution | Magisk, KernelSU, or APatch |
-| Xposed manager | LSPosed with libxposed API (Xposed API 101+) |
+<CardGrid>
+  <Card title="Android" icon="phone">
+    Version **10 (API 29)** or newer.
+  </Card>
+  <Card title="CPU" icon="setting">
+    **64-bit** or **32-bit** ARM.
+  </Card>
+  <Card title="Root solution" icon="approve-check">
+    **Magisk**, **KernelSU**, or **APatch**.
+  </Card>
+  <Card title="Xposed manager" icon="puzzle">
+    **LSPosed** with libxposed API (Xposed API 101+).
+  </Card>
+</CardGrid>
 
 :::caution[LSPosed version]
 This module uses the **modern libxposed API (Xposed API 101+)**. Older LSPosed builds, EdXposed, and legacy Xposed are not supported. Download the latest LSPosed from the official Telegram channel: **[t.me/LSPosed](https://t.me/LSPosed)**.
