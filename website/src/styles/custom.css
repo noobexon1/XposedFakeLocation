@@ -139,9 +139,14 @@ nav.sidebar a[aria-current="page"] {
 :root {
   --sl-content-width: 58rem;
   --sl-sidebar-width: 20rem;
-  --sl-toc-width: 7rem;
+  --sl-toc-width: 0;
 }
 
 .sl-markdown-content {
   max-width: 100%;
+}
+
+/* ── Hide right TOC sidebar ── */
+.right-sidebar {
+  display: none !important;
 }
