@@ -139,7 +139,7 @@ nav.sidebar a[aria-current="page"] {
 :root {
   --sl-content-width: 58rem;
   --sl-sidebar-width: 20rem;
-  --sl-toc-width: 11rem;
+  --sl-toc-width: 7rem;
 }
 
 .sl-markdown-content {
