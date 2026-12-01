@@ -139,7 +139,6 @@ nav.sidebar a[aria-current="page"] {
 :root {
   --sl-content-width: 58rem;
   --sl-sidebar-width: 20rem;
-  --sl-content-margin-inline: 0;
 }
 
 /* ── Search bar: wider trigger button ── */
