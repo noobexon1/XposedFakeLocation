@@ -1,0 +1,34 @@
+---
+import type { Props } from '@astrojs/starlight/props';
+---
+
+<footer class="sl-footer">
+  <p>
+    Released under the <a href="https://github.com/noobexon1/XposedFakeLocation/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+  </p>
+  <p>Copyright &copy; 2025-present <a href="https://github.com/noobexon1" target="_blank" rel="noopener">noobexon1</a>.</p>
+</footer>
+
+<style>
+  .sl-footer {
+    border-top: 1px solid var(--sl-color-hairline);
+    padding: 1.5rem var(--sl-content-pad-x);
+    text-align: center;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-gray-2);
+  }
+
+  .sl-footer p {
+    margin: 0.25rem 0;
+  }
+
+  .sl-footer a {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sl-footer a:hover {
+    color: var(--sl-color-accent-high);
+  }
+</style>

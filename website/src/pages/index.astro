@@ -1,0 +1,567 @@
+---
+// Landing page — fully custom, bypasses Starlight
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XposedFakeLocation — Per-app GPS Spoofing for Android</title>
+  <meta name="description" content="Per-app GPS spoofing for Android. No mock location flags. Undetectable by apps." />
+  <meta property="og:title" content="XposedFakeLocation" />
+  <meta property="og:description" content="Per-app GPS spoofing for Android. No mock location flags. Undetectable by apps." />
+  <meta property="og:image" content="/og-image.png" />
+  <link rel="icon" type="image/webp" href="/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body id="top">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Spoof your GPS.<br/><span class="accent">Invisibly.</span></h1>
+      <p class="hero-sub">
+        Per-app GPS spoofing for Android.
+        undetectable by most apps. Full control over which apps get the fake location.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/noobexon1/XposedFakeLocation/releases/latest" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+          Download APK
+        </a>
+        <a href="/intro/" class="btn btn-ghost">
+          Read the Docs →
+        </a>
+      </div>
+    </div>
+    <a href="#features" class="scroll-hint" aria-label="Scroll to features">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+    <div class="hero-visual">
+      <div class="logo-glow">
+        <img src="/logo.webp" alt="XposedFakeLocation map" width="320" height="420" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features" id="features">
+    <div class="section-inner">
+      <h2 class="section-title">Everything you need</h2>
+      <p class="section-sub">One module. Full control over every location API on Android.</p>
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <h3>Per-app spoofing</h3>
+          <p>Choose exactly which apps receive the fake location. Everything else stays on real GPS.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>System-level hooks</h3>
+          <p>Optional hooks into <code>system_server</code> and telephony for apps that bypass the standard location API.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Routes</h3>
+          <p>Play back a path along real roads at configurable speed with pause, loop, and reverse controls.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
+          <h3>Live joystick</h3>
+          <p>Steer the fake location in real time with a floating overlay while your target app is in the foreground.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Favorites & backup</h3>
+          <p>Save favorite locations and routes for instant replay. Export and import your full setup as a backup file.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          </div>
+          <h3>Beautiful & simple</h3>
+          <p>Clean Material You interface designed for everyday use. Everything you need, nothing you don't.</p>
+        </div>
+
+      </div>
+    </div>
+    <a href="#community" class="scroll-hint" aria-label="Scroll to community">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </section>
+
+  <!-- ── COMMUNITY ── -->
+  <section class="community" id="community">
+    <div class="section-inner community-inner">
+      <h2 class="section-title">Join the community</h2>
+      <p class="section-sub">Questions, feedback, or just want to say hi — we're here.</p>
+      <div class="community-links">
+        <a href="https://t.me/XposedFakeLocationChat" target="_blank" rel="noopener" class="community-card">
+          <div class="community-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.657l-2.95-.924c-.64-.203-.657-.64.136-.953l11.57-4.461c.537-.194 1.006.131.968.902z"/></svg>
+          </div>
+          <span class="community-name">Telegram</span>
+        </a>
+        <a href="https://discord.gg/Qb8qed5dB" target="_blank" rel="noopener" class="community-card">
+          <div class="community-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.055a19.909 19.909 0 0 0 5.993 3.03.078.078 0 0 0 .084-.026c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </div>
+          <span class="community-name">Discord</span>
+        </a>
+        <a href="https://github.com/noobexon1/XposedFakeLocation" target="_blank" rel="noopener" class="community-card">
+          <div class="community-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          <span class="community-name">GitHub</span>
+        </a>
+      </div>
+      <a href="#top" class="back-to-top">↑ Back to top</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Released under the <a href="https://github.com/noobexon1/XposedFakeLocation/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p>
+    <p>Copyright &copy; 2025-present <a href="https://github.com/noobexon1" target="_blank" rel="noopener">noobexon1</a>.</p>
+  </footer>
+
+</body>
+</html>
+
+<style>
+  /* ── Design system tokens ── */
+  :root {
+    --bg:          #0F172A;
+    --bg-nav:      #0B1120;
+    --bg-card:     #1B2336;
+    --bg-muted:    #272F42;
+    --accent:      #22C55E;
+    --accent-dim:  #16A34A;
+    --accent-glow: rgba(34, 197, 94, 0.15);
+    --text:        #F8FAFC;
+    --text-muted:  #94A3B8;
+    --border:      #2D3A52;
+    --font-head:   'JetBrains Mono', monospace;
+    --font-body:   'IBM Plex Sans', system-ui, sans-serif;
+    --radius:      10px;
+  }
+
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  code {
+    font-family: var(--font-head);
+    font-size: 0.875em;
+    background: var(--bg-muted);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+  img { max-width: 100%; height: auto; display: block; }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-nav);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .nav-brand:hover { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links svg { flex-shrink: 0; }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 8rem;
+    gap: 5rem;
+    position: relative;
+  }
+  /* dot-grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(148,163,184,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* green radial glow */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 50% at 20% 50%, rgba(34,197,94,0.07) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-text { flex: 1; min-width: 0; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 0.35em 1em;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+  .hero-text h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .hero-text h1 .accent { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0F172A;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover {
+    background: #16A34A;
+    border-color: #16A34A;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .hero-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-head);
+  }
+
+  /* ── Scroll hint ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    text-decoration: none;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 1;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .scroll-hint:hover { color: var(--accent); }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── Hero visual ── */
+  .hero-visual {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-glow {
+    position: relative;
+  }
+  .logo-glow::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .logo-glow img {
+    width: 360px;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    box-shadow:
+      0 0 0 1px rgba(34, 197, 94, 0.08),
+      0 0 40px rgba(34, 197, 94, 0.12),
+      0 24px 64px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ── Shared section styles ── */
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+  .section-title {
+    font-family: var(--font-body);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+  }
+
+  /* ── Features ── */
+  .features {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .feature-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    border-color: rgba(34, 197, 94, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .feature-card h3 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ── Community ── */
+  .community .section-inner { padding-top: 3rem; padding-bottom: 3.5rem; }
+  .community-inner { text-align: center; }
+  .community-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .community-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.5rem;
+    color: var(--text);
+    flex: 1;
+    min-width: 180px;
+    max-width: 280px;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .community-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-muted);
+    transform: translateY(-2px);
+  }
+  .community-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  .community-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+  }
+  .community-name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .back-to-top {
+    display: inline-block;
+    margin-top: 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .back-to-top:hover { color: var(--accent); }
+  .community-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 2;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  footer a:hover { color: var(--text); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column-reverse;
+      gap: 2rem;
+      padding-top: 3rem;
+      min-height: auto;
+    }
+    .hero-visual { width: 100%; justify-content: center; }
+    .logo-glow img { width: 200px; }
+    .hero-text h1 { font-size: 2rem; }
+    .hero-sub { font-size: 1rem; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .community-links { flex-direction: column; align-items: center; }
+    .community-card { width: 100%; max-width: 320px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; transform: none !important; }
+  }
+</style>

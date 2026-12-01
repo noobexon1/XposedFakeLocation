@@ -7,12 +7,10 @@ export default defineConfig({
     starlight({
       title: 'XposedFakeLocation',
       description: 'Per-app GPS spoofing for Android — no mock location flags, undetectable by apps.',
-      logo: {
-        src: './src/assets/logo.webp',
-        alt: 'XposedFakeLocation',
-      },
       social: {
         github: 'https://github.com/noobexon1/XposedFakeLocation',
+        telegram: 'https://t.me/XposedFakeLocationChat',
+        discord: 'https://discord.gg/Qb8qed5dB',
       },
       sidebar: [
         {
@@ -36,6 +34,12 @@ export default defineConfig({
         { label: 'FAQ', slug: 'faq' },
         { label: 'Contributing', slug: 'contributing' },
       ],
+      components: {
+        Footer: './src/components/Footer.astro',
+        Search: './src/components/Search.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
+      customCss: ['./src/styles/custom.css'],
       head: [
         {
           tag: 'meta',

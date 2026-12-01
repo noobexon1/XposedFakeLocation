@@ -24,13 +24,27 @@ This module uses the **modern libxposed API (Xposed API 101+)**. Older LSPosed b
 
 ## Key features
 
-- **Per-app spoofing** — choose exactly which apps are affected
-- **System-level hooks** — optional, covers `system_server` and the telephony stack
-- **Routes** — play back a path along real roads at configurable speed
-- **Joystick** — steer the fake location live as a floating overlay
-- **Wi-Fi identity** — spoof SSID/BSSID/RSSI alongside GPS
-- **GNSS/NMEA** — full fake satellite sky matching the spoofed position
-- **Headless mode** — control via broadcast intents from another app or `adb shell`
-- **Offline maps** — download map tiles for use without a connection
+import { CardGrid, Card } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Per-app spoofing" icon="puzzle">
+    Choose exactly which apps receive the fake location. Everything else gets real GPS.
+  </Card>
+  <Card title="System-level hooks" icon="setting">
+    Optional hooks into `system_server` and the telephony stack for apps that bypass the standard location API.
+  </Card>
+  <Card title="Routes" icon="rocket">
+    Play back a path along real roads at configurable speed with pause, loop, and reverse controls.
+  </Card>
+  <Card title="Live joystick" icon="random">
+    Steer the fake location in real time with a floating overlay while your target app is in the foreground.
+  </Card>
+  <Card title="Wi-Fi identity" icon="bars">
+    Spoof SSID, BSSID, and RSSI alongside GPS so apps that cross-check network identity stay fooled.
+  </Card>
+  <Card title="Headless control" icon="laptop">
+    Drive spoofing from `adb shell` or another app via broadcast intents — no UI needed.
+  </Card>
+</CardGrid>
 
 Ready to get started? Head to [Installation](/installation).
