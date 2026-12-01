@@ -1,0 +1,14 @@
+---
+import type { Props } from '@astrojs/starlight/props';
+---
+
+<div class="lg:sl-flex">
+	<div class="main-pane"><slot /></div>
+</div>
+
+<style>
+	.main-pane {
+		isolation: isolate;
+		width: 100%;
+	}
+</style>

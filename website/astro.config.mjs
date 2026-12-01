@@ -38,6 +38,7 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
         Search: './src/components/Search.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
+        TwoColumnContent: './src/components/TwoColumnContent.astro',
       },
       customCss: ['./src/styles/custom.css'],
       head: [
