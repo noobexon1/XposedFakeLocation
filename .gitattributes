@@ -1,53 +1,13 @@
-# Set default behavior to automatically normalize line endings
-* text=auto
+# Normalize line endings to LF on commit, checkout as-is on Windows
+* text=auto eol=lf
 
-# Java sources
-*.java text
-*.kt text
-*.kts text
-*.groovy text
-
-# Android files
-*.xml text
-*.gradle text
-*.properties text
-
-# Explicitly declare text files you want to always be normalized and converted
-# to native line endings on checkout.
-*.c text
-*.h text
-*.cpp text
-*.hpp text
-
-# Declare files that will always have CRLF line endings on checkout.
-*.bat text eol=crlf
-
-# Declare files that will always have LF line endings on checkout.
-*.sh text eol=lf
-gradlew text eol=lf
-
-# Denote all files that are truly binary and should not be modified.
+# Explicitly binary — never touch line endings
 *.png binary
+*.webp binary
 *.jpg binary
 *.jpeg binary
 *.gif binary
 *.ico binary
-*.webp binary
-*.jar binary
-*.war binary
-*.ear binary
-*.zip binary
-*.tar binary
-*.gzip binary
-*.ttf binary
-*.otf binary
-
-# Documents
-*.md text
-*.txt text
-*.doc diff=astextplain
-*.DOC diff=astextplain
-*.docx diff=astextplain
-*.DOCX diff=astextplain
-*.pdf diff=astextplain
-*.PDF diff=astextplain 
+*.apk binary
+*.keystore binary
+*.jks binary
