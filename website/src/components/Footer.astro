@@ -1,13 +1,17 @@
 ---
 import type { Props } from '@astrojs/starlight/props';
+
+const isSplash = Astro.props.entry.data.template === 'splash';
 ---
 
-<footer class="sl-footer">
-  <p>
-    Released under the <a href="https://github.com/noobexon1/XposedFakeLocation/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.
-  </p>
-  <p>Copyright &copy; 2025-present <a href="https://github.com/noobexon1" target="_blank" rel="noopener">noobexon1</a>.</p>
-</footer>
+{isSplash && (
+  <footer class="sl-footer">
+    <p>
+      Released under the <a href="https://github.com/noobexon1/XposedFakeLocation/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+    </p>
+    <p>Copyright &copy; 2025-present <a href="https://github.com/noobexon1" target="_blank" rel="noopener">noobexon1</a>.</p>
+  </footer>
+)}
 
 <style>
   .sl-footer {
