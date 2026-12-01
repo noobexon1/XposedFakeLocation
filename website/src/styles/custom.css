@@ -135,7 +135,12 @@ nav.sidebar a[aria-current="page"] {
   color: #f87171 !important;
 }
 
-/* ── Content column: allow wider text area ── */
+/* ── Layout: wider content column, more breathing room ── */
+:root {
+  --sl-content-width: 58rem;
+  --sl-sidebar-width: 20rem;
+}
+
 .sl-markdown-content {
-  max-width: 820px;
+  max-width: 100%;
 }
