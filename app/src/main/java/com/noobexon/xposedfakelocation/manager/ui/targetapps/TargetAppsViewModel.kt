@@ -3,7 +3,10 @@ package com.noobexon.xposedfakelocation.manager.ui.targetapps
 import android.app.Application
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.os.Process
+import android.os.UserManager
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -32,6 +35,8 @@ import kotlinx.coroutines.withContext
  * @property label Human-readable app name returned by [android.content.pm.ApplicationInfo.loadLabel].
  * @property packageName Unique app identifier (e.g. `com.example.app`).
  * @property isSystemApp `true` when the APK carries [android.content.pm.ApplicationInfo.FLAG_SYSTEM].
+ * @property isWorkProfile `true` when the app lives in a managed (work) profile.
+ * @property userId Android user id of the profile the app lives in (0 for the primary user).
  * @property isSelected `true` when the package is in the active LSPosed scope.
  * @property isPending `true` while a [XposedService.requestScope] callback is awaited.
  * @property isRelaunching `true` while a root force-stop + cold-start is in progress.
@@ -41,6 +46,8 @@ data class TargetAppItem(
     val label: String,
     val packageName: String,
     val isSystemApp: Boolean = false,
+    val isWorkProfile: Boolean = false,
+    val userId: Int = 0,
     val isSelected: Boolean = false,
     val isPending: Boolean = false,
     val isRelaunching: Boolean = false
@@ -65,6 +72,7 @@ data class TargetAppItem(
  * @property searchQuery Current text entered in the inline search field.
  * @property showUserApps Whether user-installed apps are included in [filteredApps].
  * @property showSystemApps Whether system apps are included in [filteredApps].
+ * @property showWorkApps Whether work profile apps are included in [filteredApps].
  * @property isLoading `true` during the initial app-list fetch; shows a full-screen spinner.
  * @property isRefreshing `true` during a user-triggered pull-to-refresh; drives the
  *   pull-to-refresh indicator in the UI.
@@ -80,6 +88,7 @@ data class TargetAppsUiState(
     val searchQuery: String = "",
     val showUserApps: Boolean = true,
     val showSystemApps: Boolean = true,
+    val showWorkApps: Boolean = false,
     val isLoading: Boolean = true,
     val isRefreshing: Boolean = false,
     val isModuleActive: Boolean = true
@@ -123,6 +132,39 @@ private fun List<TargetAppItem>.sortedBySelection(selected: Set<String>): List<T
     )
 
 /**
+ * Derives [TargetAppsUiState.filteredApps] from the current [TargetAppsUiState.apps],
+ * the three package sets, [TargetAppsUiState.searchQuery], [TargetAppsUiState.showUserApps],
+ * [TargetAppsUiState.showSystemApps], and [TargetAppsUiState.showWorkApps]. Call at the end of
+ * every state update that changes any of those fields.
+ *
+ * Work-profile apps are governed solely by [TargetAppsUiState.showWorkApps]; personal apps by
+ * the system/user flags.
+ */
+internal fun TargetAppsUiState.recompute(): TargetAppsUiState {
+    val query = searchQuery.trim()
+    val typeFiltered = apps.filter {
+        when {
+            it.isWorkProfile -> showWorkApps
+            it.isSystemApp   -> showSystemApps
+            else             -> showUserApps
+        }
+    }
+    val source = if (query.isEmpty()) typeFiltered else typeFiltered.filter {
+        it.label.contains(query, ignoreCase = true) ||
+            it.packageName.contains(query, ignoreCase = true)
+    }
+    return copy(
+        filteredApps = source.map { app ->
+            app.copy(
+                isSelected = selectedPackages.contains(app.packageName),
+                isPending = pendingPackages.contains(app.packageName),
+                isRelaunching = relaunchingPackages.contains(app.packageName)
+            )
+        }
+    )
+}
+
+/**
  * The LSPosed scope is the source of truth for which apps the module is injected into.
  * Tagging an app issues a [XposedService.requestScope] (asynchronous, may need approval);
  * the checkbox only turns on once the request is approved. Untagging calls
@@ -158,6 +200,11 @@ class TargetAppsViewModel(application: Application) : AndroidViewModel(applicati
     /** Sets whether system apps appear in [TargetAppsUiState.filteredApps]. */
     fun setShowSystemApps(show: Boolean) {
         _uiState.update { it.copy(showSystemApps = show).recompute() }
+    }
+
+    /** Sets whether work profile apps appear in [TargetAppsUiState.filteredApps]. */
+    fun setShowWorkApps(show: Boolean) {
+        _uiState.update { it.copy(showWorkApps = show).recompute() }
     }
 
     /**
@@ -368,37 +415,21 @@ class TargetAppsViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     /**
-     * Derives [TargetAppsUiState.filteredApps] from the current [TargetAppsUiState.apps],
-     * the three package sets, [TargetAppsUiState.searchQuery], [TargetAppsUiState.showUserApps],
-     * and [TargetAppsUiState.showSystemApps]. Call at the end of every [_uiState] update
-     * that changes any of those seven fields.
-     */
-    private fun TargetAppsUiState.recompute(): TargetAppsUiState {
-        val query = searchQuery.trim()
-        val typeFiltered = apps.filter { if (it.isSystemApp) showSystemApps else showUserApps }
-        val source = if (query.isEmpty()) typeFiltered else typeFiltered.filter {
-            it.label.contains(query, ignoreCase = true) ||
-                it.packageName.contains(query, ignoreCase = true)
-        }
-        return copy(
-            filteredApps = source.map { app ->
-                app.copy(
-                    isSelected = selectedPackages.contains(app.packageName),
-                    isPending = pendingPackages.contains(app.packageName),
-                    isRelaunching = relaunchingPackages.contains(app.packageName)
-                )
-            }
-        )
-    }
-
-    /**
-     * Queries the [PackageManager] for all apps that declare a launcher [Intent] and returns them
-     * as an alphabetically sorted (case-insensitive) list of [TargetAppItem]s. Excludes this
-     * manager app. Runs on [Dispatchers.IO].
+     * Returns every installed launcher app: personal-profile apps plus apps from any managed
+     * (work) profiles, as an alphabetically sorted (case-insensitive) list of [TargetAppItem]s.
+     * Excludes this manager app. Runs on [Dispatchers.IO].
      */
     private suspend fun fetchInstalledApps(): List<TargetAppItem> = withContext(Dispatchers.IO) {
+        val personalApps = fetchPersonalApps()
+        val workApps = fetchWorkProfileApps()
+        (personalApps + workApps)
+            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
+    }
+
+    /** Queries the [PackageManager] for personal-profile apps that declare a launcher [Intent]. */
+    private fun fetchPersonalApps(): List<TargetAppItem> {
         val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        packageManager.queryIntentActivities(launcherIntent, PackageManager.MATCH_ALL)
+        return packageManager.queryIntentActivities(launcherIntent, PackageManager.MATCH_ALL)
             .asSequence()
             .map { it.activityInfo.applicationInfo }
             .filter { it.packageName != MANAGER_APP_PACKAGE_NAME }
@@ -407,11 +438,43 @@ class TargetAppsViewModel(application: Application) : AndroidViewModel(applicati
                 TargetAppItem(
                     label = it.loadLabel(packageManager).toString(),
                     packageName = it.packageName,
-                    isSystemApp = (it.flags and ApplicationInfo.FLAG_SYSTEM) != 0
+                    isSystemApp = (it.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
+                    isWorkProfile = false,
+                    userId = Process.myUserHandle().hashCode()
                 )
             }
-            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
             .toList()
+    }
+
+    /**
+     * Queries [LauncherApps] for launcher apps in every non-primary user profile (e.g. work
+     * profile). Labels are suffixed with " (Work)". Profiles that cannot be queried are skipped.
+     */
+    private fun fetchWorkProfileApps(): List<TargetAppItem> {
+        val app = getApplication<Application>()
+        val userManager = app.getSystemService(UserManager::class.java) ?: return emptyList()
+        val launcherApps = app.getSystemService(LauncherApps::class.java) ?: return emptyList()
+        val primaryHandle = Process.myUserHandle()
+
+        return userManager.userProfiles
+            .filter { it != primaryHandle }
+            .flatMap { workHandle ->
+                runCatching {
+                    launcherApps.getActivityList(null, workHandle)
+                        .filter { it.applicationInfo.packageName != MANAGER_APP_PACKAGE_NAME }
+                        .distinctBy { it.applicationInfo.packageName }
+                        .map {
+                            TargetAppItem(
+                                label = "${it.label} (Work)",
+                                packageName = it.applicationInfo.packageName,
+                                isSystemApp = false,
+                                isWorkProfile = true,
+                                // UserHandle.getIdentifier() is hidden; hashCode() returns the same user id.
+                                userId = workHandle.hashCode()
+                            )
+                        }
+                }.getOrDefault(emptyList())
+            }
     }
 
     /**

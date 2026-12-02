@@ -43,6 +43,7 @@ import compose.icons.LineAwesomeIcons
 import compose.icons.lineawesomeicons.Discord
 import compose.icons.lineawesomeicons.Github
 import compose.icons.lineawesomeicons.HeartSolid
+import compose.icons.lineawesomeicons.BookSolid
 import compose.icons.lineawesomeicons.InfoCircleSolid
 import compose.icons.lineawesomeicons.MapSolid
 import compose.icons.lineawesomeicons.MobileAltSolid
@@ -144,6 +145,16 @@ fun DrawerContent(
                     label = stringResource(R.string.screen_settings),
                     onClick = { navigateTo(Screen.Settings.route) },
                     isSelected = currentRoute == Screen.Settings.route
+                )
+
+                DrawerItem(
+                    icon = LineAwesomeIcons.BookSolid,
+                    label = stringResource(R.string.drawer_how_to_use),
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://xposedfakelocation.app/intro/"))
+                        context.startActivity(intent)
+                        onCloseDrawer()
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(DrawerDimensions.SECTION_SPACING))

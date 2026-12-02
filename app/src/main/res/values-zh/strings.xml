@@ -46,6 +46,7 @@
     <string name="drawer_navigation">导航</string>
     <string name="drawer_community">社区</string>
     <string name="drawer_app_info">应用信息</string>
+    <string name="drawer_how_to_use">使用指南</string>
     <string name="drawer_map">地图</string>
     <string name="drawer_subtitle">轻松模拟你的位置</string>
     <string name="drawer_version">版本 %1$s</string>
@@ -232,6 +233,7 @@
     <string name="target_apps_no_results">没有与「%1$s」匹配的应用</string>
     <string name="target_apps_filter_user">用户应用</string>
     <string name="target_apps_filter_system">系统应用</string>
+    <string name="target_apps_filter_work">工作应用</string>
     <string name="target_apps_filter_no_results">没有与当前筛选条件匹配的应用</string>
     <string name="cd_filter_apps">筛选应用</string>
     <string name="target_apps_selected_count">已选择 %1$d 个</string>
