@@ -1,5 +1,5 @@
 ---
-title: Your First Spoof
+title: Quickstart
 description: A five-minute walkthrough from install to a spoofed location in a target app.
 ---
 

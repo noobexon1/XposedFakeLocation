@@ -19,7 +19,7 @@ export default defineConfig({
             { label: 'Introduction', slug: 'intro' },
             { label: 'Prerequisites', slug: 'prerequisites' },
             { label: 'Installation', slug: 'installation' },
-            { label: 'Your First Spoof', slug: 'first-spoof' },
+            { label: 'Quickstart', slug: 'quickstart' },
           ],
         },
         {
