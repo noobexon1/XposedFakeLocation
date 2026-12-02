@@ -375,7 +375,7 @@ private fun TargetAppsContent(
                             )
                         }
                     }
-                    uiState.filteredApps.isEmpty() && (!uiState.showUserApps || !uiState.showSystemApps || uiState.showWorkApps) -> {
+                    uiState.filteredApps.isEmpty() && (!uiState.showUserApps || !uiState.showSystemApps) -> {
                         Column(
                             modifier = Modifier.fillMaxSize(),
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -466,7 +466,7 @@ private fun TargetAppRow(
                 )
             }
 
-            if (app.isSelected) {
+            if (app.isSelected && !app.isWorkProfile) {
                 if (app.isRelaunching) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),

@@ -440,7 +440,7 @@ class TargetAppsViewModel(application: Application) : AndroidViewModel(applicati
                     packageName = it.packageName,
                     isSystemApp = (it.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
                     isWorkProfile = false,
-                    userId = 0
+                    userId = Process.myUserHandle().hashCode()
                 )
             }
             .toList()
