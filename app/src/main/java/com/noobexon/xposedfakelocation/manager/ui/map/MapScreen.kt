@@ -223,8 +223,8 @@ fun MapScreen(
                             )
                         } else {
                             Text(
-                                text = stringResource(R.string.app_name),
-                                style = MaterialTheme.typography.titleSmall,
+                                text = stringResource(R.string.app_name_short),
+                                style = MaterialTheme.typography.titleMedium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
