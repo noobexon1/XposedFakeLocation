@@ -7,6 +7,8 @@ description: How to install XposedFakeLocation and enable it in LSPosed.
 Please make sure all of the prerequisites are met before installing `XposedFakeLocation` as seen in the [Prerequisites](/docs/prerequisites) section.
 :::
 
+# Installation
+
 There are three ways to install `XposedFakeLocation`:
 
 ### LSPosed Manager (recommended):
@@ -38,22 +40,8 @@ There are three ways to install `XposedFakeLocation`:
 You do not need to touch the target apps in `LSPosed`. `XposedFakeLocation` manages its own scope based on the apps you select inside the app. Do not add or remove apps from the `LSPosed` scope manually!
 :::
 
-# (Optional) Enable system-level hooks
+# Uninstallation
 
-System-level hooks extend spoofing into `system_server` and the telephony process (`com.android.phone`). This covers apps that bypass the standard location API.
-
-1. Open XposedFakeLocation → **Settings**.
-2. Enable **"Enable system-level hooks"**.
-3. **Reboot** for the change to take effect.
-
-To turn system-level hooks off, disable the toggle and reboot again.
-
-## Updating
-
-Install the new APK over the existing one. No reboot or LSPosed re-activation needed unless the release notes say otherwise.
-
-## Uninstalling
-
-1. Disable the module in LSPosed Manager.
-2. Reboot.
-3. Uninstall the APK.
+1. Disable the module in `LSPosed Manager App`.
+2. Uninstall the `XposedFakeLocation` app as you would any other app.
+3. Reboot your device.
