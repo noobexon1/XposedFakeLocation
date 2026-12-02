@@ -25,11 +25,8 @@ export default defineConfig({
         {
           label: 'Guides',
           items: [
-            { label: 'Basic Spoofing', slug: 'usage/basic-spoofing' },
             { label: 'Routes', slug: 'usage/routes' },
             { label: 'Joystick', slug: 'usage/joystick' },
-            { label: 'Wi-Fi Identity', slug: 'usage/wifi-identity' },
-            { label: 'Headless Control', slug: 'usage/headless-control' },
           ],
         },
         { label: 'FAQ', slug: 'faq' },
