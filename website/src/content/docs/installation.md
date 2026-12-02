@@ -4,7 +4,7 @@ description: How to install XposedFakeLocation and enable it in LSPosed.
 ---
 
 :::danger[LSPosed version]
-Please make sure all of the prerequisites are met before installing `XposedFakeLocation` as seen in the [Prerequisites](/docs/prerequisites) section.
+Please make sure all of the prerequisites are met before installing `XposedFakeLocation` as seen in the [Prerequisites](/prerequisites/) section.
 :::
 
 # Installation
