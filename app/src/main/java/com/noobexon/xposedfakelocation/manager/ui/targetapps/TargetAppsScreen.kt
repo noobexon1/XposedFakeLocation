@@ -1,5 +1,6 @@
 package com.noobexon.xposedfakelocation.manager.ui.targetapps
 
+import android.content.pm.LauncherApps
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -129,6 +130,7 @@ fun TargetAppsScreen(
         onRefresh = viewModel::refresh,
         onSetShowUserApps = viewModel::setShowUserApps,
         onSetShowSystemApps = viewModel::setShowSystemApps,
+        onSetShowWorkApps = viewModel::setShowWorkApps,
     )
 }
 
@@ -149,6 +151,7 @@ fun TargetAppsScreen(
  * @param onRefresh Called when the user completes a pull-to-refresh gesture.
  * @param onSetShowUserApps Called when the user toggles the "User apps" filter checkbox.
  * @param onSetShowSystemApps Called when the user toggles the "System apps" filter checkbox.
+ * @param onSetShowWorkApps Called when the user toggles the "Work apps" filter checkbox.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,6 +165,7 @@ private fun TargetAppsContent(
     onRefresh: () -> Unit,
     onSetShowUserApps: (Boolean) -> Unit,
     onSetShowSystemApps: (Boolean) -> Unit,
+    onSetShowWorkApps: (Boolean) -> Unit,
 ) {
     var searchActive by remember { mutableStateOf(false) }
     var filterExpanded by remember { mutableStateOf(false) }
@@ -293,6 +297,16 @@ private fun TargetAppsContent(
                                     )
                                 }
                             )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.target_apps_filter_work)) },
+                                onClick = { onSetShowWorkApps(!uiState.showWorkApps) },
+                                leadingIcon = {
+                                    Checkbox(
+                                        checked = uiState.showWorkApps,
+                                        onCheckedChange = null
+                                    )
+                                }
+                            )
                         }
                     }
                 }
@@ -361,7 +375,7 @@ private fun TargetAppsContent(
                             )
                         }
                     }
-                    uiState.filteredApps.isEmpty() && (!uiState.showUserApps || !uiState.showSystemApps) -> {
+                    uiState.filteredApps.isEmpty() && (!uiState.showUserApps || !uiState.showSystemApps || uiState.showWorkApps) -> {
                         Column(
                             modifier = Modifier.fillMaxSize(),
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -381,7 +395,7 @@ private fun TargetAppsContent(
                             modifier = Modifier.fillMaxSize()
                         ) {
                             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                                items(uiState.filteredApps, key = { it.packageName }) { app ->
+                                items(uiState.filteredApps, key = { "${it.packageName}@${it.userId}" }) { app ->
                                     Column(modifier = Modifier.animateItem()) {
                                         TargetAppRow(
                                             app = app,
@@ -430,7 +444,8 @@ private fun TargetAppRow(
         ) {
             AppIcon(
                 packageName = app.packageName,
-                label = app.label
+                label = app.label,
+                userId = app.userId
             )
             Spacer(modifier = Modifier.width(12.dp))
 
@@ -495,13 +510,26 @@ private fun TargetAppRow(
 @Composable
 private fun AppIcon(
     packageName: String,
-    label: String
+    label: String,
+    userId: Int = 0,
 ) {
     val context = LocalContext.current
-    val iconBitmap by produceState<Bitmap?>(initialValue = null, packageName) {
+    val iconBitmap by produceState<Bitmap?>(initialValue = null, packageName, userId) {
         value = withContext(Dispatchers.IO) {
             runCatching {
-                context.packageManager.getApplicationIcon(packageName).toBitmap()
+                if (userId == 0) {
+                    context.packageManager.getApplicationIcon(packageName).toBitmap()
+                } else {
+                    val launcherApps = context.getSystemService(LauncherApps::class.java)
+                    // UserHandle.of() is hidden API; resolve the handle from the launcher's
+                    // profiles instead (UserHandle.hashCode() equals the user id).
+                    val handle = launcherApps?.profiles?.firstOrNull { it.hashCode() == userId }
+                    handle
+                        ?.let { launcherApps.getActivityList(packageName, it) }
+                        ?.firstOrNull()
+                        ?.getIcon(0)
+                        ?.toBitmap()
+                }
             }.getOrNull()
         }
     }
