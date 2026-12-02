@@ -42,6 +42,7 @@ class TargetAppsViewModelTest {
         ).recompute()
 
         assertTrue(state.filteredApps.none { it.isWorkProfile })
+        assertEquals(2, state.filteredApps.size)
     }
 
     @Test
@@ -54,6 +55,7 @@ class TargetAppsViewModelTest {
         ).recompute()
 
         assertTrue(state.filteredApps.any { it.isWorkProfile })
+        assertEquals(3, state.filteredApps.size)
     }
 
     @Test
@@ -94,6 +96,7 @@ class TargetAppsViewModelTest {
         ).recompute()
 
         val chromeRows = state.filteredApps.filter { it.packageName == "com.android.chrome" }
+        assertEquals(2, chromeRows.size)
         assertTrue(chromeRows.all { it.isSelected })
     }
 }
