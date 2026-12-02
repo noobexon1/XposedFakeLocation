@@ -17,8 +17,9 @@ export default defineConfig({
           label: 'Getting Started',
           items: [
             { label: 'Introduction', slug: 'intro' },
+            { label: 'Prerequisites', slug: 'prerequisites' },
             { label: 'Installation', slug: 'installation' },
-            { label: 'Your First Spoof', slug: 'first-spoof' },
+            { label: 'Quickstart', slug: 'quickstart' },
           ],
         },
         {
@@ -38,6 +39,7 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
         Search: './src/components/Search.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
+        TwoColumnContent: './src/components/TwoColumnContent.astro',
       },
       customCss: ['./src/styles/custom.css'],
       head: [

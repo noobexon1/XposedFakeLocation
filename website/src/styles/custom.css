@@ -135,7 +135,28 @@ nav.sidebar a[aria-current="page"] {
   color: #f87171 !important;
 }
 
-/* ── Content column: allow wider text area ── */
-.sl-markdown-content {
-  max-width: 820px;
+/* ── Layout: wider content column, more breathing room ── */
+:root {
+  --sl-content-width: 58rem;
+  --sl-sidebar-width: 20rem;
 }
+
+/* ── Search bar: wider trigger button ── */
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    max-width: 36rem;
+  }
+}
+
+/* ── Fix header search alignment after TOC removal ── */
+/* Starlight still sets data-has-toc on <html> even when the TOC component is gone.
+   The header grid uses --__toc-width (falls back to --sl-sidebar-width when toc is present),
+   which shifts the search bar. Force it to 0 so the grid treats the right column as empty. */
+:root[data-has-toc] {
+  --__toc-width: 0rem;
+}
+
+.sl-markdown-content {
+  max-width: 100%;
+}
+
