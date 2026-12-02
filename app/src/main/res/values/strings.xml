@@ -50,6 +50,7 @@
     <string name="drawer_navigation">Navigation</string>
     <string name="drawer_community">Community</string>
     <string name="drawer_app_info">App Info</string>
+    <string name="drawer_how_to_use">How to use</string>
     <string name="drawer_map">Map</string>
     <string name="drawer_subtitle">Spoof your location easily</string>
     <string name="drawer_version">Version %1$s</string>

@@ -49,6 +49,7 @@
     <string name="drawer_navigation">Navigation</string>
     <string name="drawer_community">Community</string>
     <string name="drawer_app_info">App-Info</string>
+    <string name="drawer_how_to_use">Verwendung</string>
     <string name="drawer_map">Karte</string>
     <string name="drawer_subtitle">Täusche deinen Standort ganz einfach vor</string>
     <string name="drawer_version">Version %1$s</string>
