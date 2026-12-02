@@ -5,7 +5,7 @@ description: Everything you need before installing XposedFakeLocation.
 
 Before installing `XposedFakeLocation`, you must make sure your device meets the following requirements:
 
-## Rooted Android device
+# Rooted Android device
 
 A rooted Android device is a device that has been modified to allow root privileges. In other words, it is a device that has been jailbroken.
 
@@ -24,7 +24,7 @@ Rooting a device involves using a root solution to gain root access to your devi
 - [APatch](https://github.com/bmax121/APatch/releases/latest)
 - [KernelSU](https://kernelsu.org)
 
-## LSPosed
+# LSPosed
 
 `LSPosed` is a framework for `Xposed` modules. These modules can change the behavior of the system and the apps on the device at runtime without the need to modify the code of the apps themselves. 
 
@@ -40,7 +40,7 @@ Installing `LSPosed` is usually done by the following steps:
 `XposedFakeLocation` uses the **modern libxposed API (Xposed API 101+)**. Older LSPosed builds, EdXposed, and legacy Xposed are not supported. You have to make sure you are using the latest version of `LSPosed` to use `XposedFakeLocation`.
 :::
 
-## Zygisk
+# Zygisk
 
 `Zygisk` is a feature of `Magisk` that was later ported to other root solutions such as `APatch` and `KernelSU`. In simple terms, it allows the code in the `LSPosed` modules to be injected into the system process and other apps. This is required by `LSPosed` modules (including `XposedFakeLocation`) to change the behavior of the system and the apps at runtime.  
 
