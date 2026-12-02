@@ -232,6 +232,7 @@
     <string name="target_apps_no_results">没有与「%1$s」匹配的应用</string>
     <string name="target_apps_filter_user">用户应用</string>
     <string name="target_apps_filter_system">系统应用</string>
+    <string name="target_apps_filter_work">工作应用</string>
     <string name="target_apps_filter_no_results">没有与当前筛选条件匹配的应用</string>
     <string name="cd_filter_apps">筛选应用</string>
     <string name="target_apps_selected_count">已选择 %1$d 个</string>
