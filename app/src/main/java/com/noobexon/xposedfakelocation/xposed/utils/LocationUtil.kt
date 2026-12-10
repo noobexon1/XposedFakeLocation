@@ -156,6 +156,20 @@ object LocationUtil {
         return fakeLocation
     }
 
+    /** Copies a delivery batch with one coordinate snapshot and the original metadata. */
+    @Synchronized
+    internal fun copyAppLocations(locations: List<Location>): List<Location> {
+        if (locations.isEmpty() || PreferencesUtil.getIsPlaying() != true || !updateLocation()) {
+            return locations
+        }
+        return locations.map { original ->
+            Location(original).apply {
+                latitude = LocationUtil.latitude
+                longitude = LocationUtil.longitude
+            }
+        }
+    }
+
     /**
      * Reads the latest spoofed location settings from [PreferencesUtil] and updates all
      * mutable fields on this object.
@@ -172,11 +186,11 @@ object LocationUtil {
      * consistent snapshot even when called from a different thread.
      */
     @Synchronized
-    fun updateLocation() {
+    fun updateLocation(): Boolean =
         runCatching {
             val location = PreferencesUtil.getLastClickedLocation() ?: run {
                 log("Last clicked location is null")
-                return
+                return@runCatching false
             }
 
             val motion = JoystickHookPolicy.resolveMotion(
@@ -222,8 +236,11 @@ object LocationUtil {
             speed = motion.speed
             speedAccuracy = motion.speedAccuracy
             bearing = motion.bearing
-        }.onFailure { log("Error - ${it.message}", priority = Log.ERROR) }
-    }
+            true
+        }.getOrElse {
+            log("Error - ${it.message}", priority = Log.ERROR)
+            false
+        }
 
     /**
      * Calculates a uniformly distributed random point within a circle of [radiusInMeters]

@@ -34,7 +34,7 @@ internal class CallbackArgumentHooks(
      * Hooks every overload of [methodName] taking a [callbackType]. [onCall] gets that argument and a
      * `proceed` function that runs the original method with the argument replaced.
      */
-    private fun <T : Any> hookCallbackArgument(
+    fun <T : Any> hookCallbackArgument(
         clazz: Class<*>,
         methodName: String,
         callbackType: Class<T>,
