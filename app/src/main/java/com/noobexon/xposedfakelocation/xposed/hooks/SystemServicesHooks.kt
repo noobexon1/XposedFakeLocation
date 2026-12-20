@@ -81,14 +81,10 @@ class SystemServicesHooks(
     private fun hookRegistrationDelivery(classLoader: ClassLoader) {
         val providerClass = findClass(
             classLoader,
-            "com.android.server.location.provider.LocationProviderManager"
+            LOCATION_PROVIDER_MANAGER_CLASS
         ) ?: return
 
-        val registrations = providerClass.declaredClasses.filter { clazz ->
-            clazz.declaredMethods.any {
-                it.name == "acceptLocationChange" && !Modifier.isAbstract(it.modifiers)
-            }
-        }
+        val registrations = findAcceptLocationChangeClasses(providerClass, classLoader)
         if (registrations.isEmpty()) {
             module.log(Log.WARN, tag, "No acceptLocationChange override found on ${providerClass.name}")
             return
@@ -609,6 +605,40 @@ class SystemServicesHooks(
             java.lang.Float.TYPE -> 0F
             java.lang.Double.TYPE -> 0.0
             else -> null
+        }
+    }
+
+    companion object {
+        private const val LOCATION_PROVIDER_MANAGER_CLASS =
+            "com.android.server.location.provider.LocationProviderManager"
+
+        // AOSP builds (e.g. Android 17 services.jar) can omit MemberClasses metadata so
+        // Class.getDeclaredClasses() returns empty even though the inner registration classes
+        // still exist by name.
+        internal val KNOWN_REGISTRATION_INNER_CLASSES = listOf(
+            "LocationRegistration",
+            "GetCurrentLocationListenerRegistration"
+        )
+
+        internal fun findAcceptLocationChangeClasses(
+            providerClass: Class<*>,
+            classLoader: ClassLoader,
+            declaredClasses: Collection<Class<*>> =
+                runCatching { providerClass.declaredClasses.toList() }.getOrDefault(emptyList()),
+            knownInnerClassNames: List<String> = KNOWN_REGISTRATION_INNER_CLASSES
+        ): List<Class<*>> {
+            val candidates = linkedSetOf<Class<*>>()
+            candidates += declaredClasses
+            knownInnerClassNames.forEach { innerName ->
+                runCatching {
+                    Class.forName("${providerClass.name}\$$innerName", false, classLoader)
+                }.getOrNull()?.let(candidates::add)
+            }
+            return candidates.filter { clazz ->
+                clazz.declaredMethods.any {
+                    it.name == "acceptLocationChange" && !Modifier.isAbstract(it.modifiers)
+                }
+            }
         }
     }
 
